@@ -506,6 +506,10 @@ button.id:hover{background:var(--deep);color:#fff}
 
 .mx-note{margin:12px 0 0;font-size:14px;line-height:1.5;color:#E6F0EB;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
 
+/* v5: mapa de risco como seção própria, no fundo verde */
+.mapa-sec{background:var(--deep2);color:#D6E9DE;border-top:0}
+.mapa-sec h2{color:#fff}.mapa-sec .kicker{color:var(--sage)!important}.mapa-sec .sec-h p{color:#C9DDD3}
+
 </style>
 </head>
 <body class="exec">
@@ -535,39 +539,9 @@ button.id:hover{background:var(--deep);color:#fff}
 <div class="kpi"><b data-count="42" data-suf="%">42%</b><span>das regras do guia CIS atendidas</span></div>
 <div class="kpi"><b data-count="2385" data-sep="1">2.385</b><span>tentativas de invasão em um dia</span></div>
 </div>
-<div class="mx-wrap" id="mapa">
-<div class="mx-board">
-<div class="mx-head"><h3>Mapa de risco: clique num achado</h3><div role="group" aria-label="Destacar bloco" id="mxf"></div></div>
-<div class="mx" id="mx" role="grid" aria-label="Matriz de risco, probabilidade por impacto"></div>
-<div class="axis"><span>Impacto menor</span><span>Impacto maior</span></div>
-<p class="mx-note">* Identificamos 19 achados, 2 deles críticos. Na revalidação de 30/11, o ACH-01 estava corrigido, então resta 1 crítico em aberto: o SSH, que continua sob ataque.</p>
-</div>
-<aside class="detail" id="det" aria-live="polite"></aside>
-</div>
-<div class="sim" id="simulador">
-<div class="sim-top"><div><h3>E se a Academia Bamp seguir o plano?</h3><p>Aplique as fases do roteiro e veja os achados saírem do mapa.</p></div>
-<div class="sim-steps" id="simsteps"></div></div>
-<div class="sim-out"><div><b id="so-v">Alto</b><span>risco geral</span></div><div><b id="so-c">2</b><span>críticos</span></div><div><b id="so-a">5</b><span>altos</span></div><div><b id="so-r">0</b><span>achados resolvidos de 19</span></div></div>
-<div class="sim-bar" aria-hidden="true"><i id="so-bar" style="width:100%"></i></div>
-<p style="margin-top:10px;font-size:13px">Simulação: considera o achado resolvido quando a correção recomendada é aplicada. Nada foi executado no servidor.</p>
-</div>
 </div></section>
 
-<!-- EXECUTIVO -->
-<section class="band" id="prioridades" data-only="exec"><div class="wrap">
-<div class="sec-h"><div><span class="kicker">O que fazer primeiro</span><h2>As cinco ações de maior risco</h2></div>
-<p>Três delas são simples: reiniciar o servidor, trocar a senha do acesso remoto por chave e remover um pacote instalado pela metade. Juntas, tratam ou destravam 6 dos 19 achados.</p></div>
-<div class="prio" id="prio"></div>
-</div></section>
-
-<section class="band" id="resumo-blocos" data-only="exec"><div class="wrap">
-<div class="sec-h"><div><span class="kicker">Resultados</span><h2>O que encontramos em cada bloco</h2></div>
-<p>A avaliação foi dividida nos quatro blocos pedidos. Para ver gráficos, evidências e todos os achados, troque para a parte técnica.</p></div>
-<div class="bsum" id="bsum"></div>
-</div></section>
-
-<!-- TÉCNICO -->
-<section class="band" id="metodo" data-only="tec"><div class="wrap">
+<section class="band" id="metodo"><div class="wrap">
 <div class="sec-h"><div><span class="kicker">Como avaliamos</span><h2>Seis ferramentas, um guia de referência e nenhuma alteração no servidor</h2></div>
 <p>O trabalho foi somente leitura: coletamos configurações, logs e resultados, e recomendamos. A régua de conformidade foi o CIS Benchmark, definido pelo professor. Clique numa ferramenta para ver o que ela mostrou.</p></div>
 <div class="tools" id="tools"></div>
@@ -591,11 +565,44 @@ button.id:hover{background:var(--deep);color:#fff}
 <div class="foot"><span id="tev"></span><span><button id="tskip">Mostrar tudo</button> <button id="treplay">Repetir</button></span></div></div></div>
 </div></section>
 
+<section class="band" id="resumo-blocos" data-only="exec"><div class="wrap">
+<div class="sec-h"><div><span class="kicker">Resultados</span><h2>O que encontramos em cada bloco</h2></div>
+<p>A avaliação foi dividida nos quatro blocos pedidos. Para ver gráficos, evidências e todos os achados, troque para a parte técnica.</p></div>
+<div class="bsum" id="bsum"></div>
+</div></section>
+
 <section class="band" id="blocos" data-only="tec"><div class="wrap">
 <div class="sec-h"><div><span class="kicker">Resultados</span><h2>Os quatro blocos avaliativos</h2></div>
 <p>Cada bloco mostra o que foi avaliado, o resultado principal e os achados dele no formato problema, risco e solução. Cada achado aparece em um único bloco.</p></div>
 <div class="btabs" role="tablist" id="btabs"></div>
 <div class="bpanel" role="tabpanel" id="bpanel"></div>
+</div></section>
+
+<section class="band mapa-sec" id="mapa-risco"><div class="wrap">
+<div class="sec-h"><div><span class="kicker">Bloco 4 · Gestão de riscos</span><h2>O mapa de risco dos 19 achados</h2></div>
+<p>Cada marcador é um achado, posicionado pela chance de acontecer e pelo estrago que causa. Clique num marcador para ver o problema, o risco e a solução, e use o simulador para ver o efeito do plano de correção.</p></div>
+<div class="mx-wrap" id="mapa">
+<div class="mx-board">
+<div class="mx-head"><h3>Mapa de risco: clique num achado</h3><div role="group" aria-label="Destacar bloco" id="mxf"></div></div>
+<div class="mx" id="mx" role="grid" aria-label="Matriz de risco, probabilidade por impacto"></div>
+<div class="axis"><span>Impacto menor</span><span>Impacto maior</span></div>
+<p class="mx-note">* Identificamos 19 achados, 2 deles críticos. Na revalidação de 30/11, o ACH-01 estava corrigido, então resta 1 crítico em aberto: o SSH, que continua sob ataque.</p>
+</div>
+<aside class="detail" id="det" aria-live="polite"></aside>
+</div>
+<div class="sim" id="simulador">
+<div class="sim-top"><div><h3>E se a Academia Bamp seguir o plano?</h3><p>Aplique as fases do roteiro e veja os achados saírem do mapa.</p></div>
+<div class="sim-steps" id="simsteps"></div></div>
+<div class="sim-out"><div><b id="so-v">Alto</b><span>risco geral</span></div><div><b id="so-c">2</b><span>críticos</span></div><div><b id="so-a">5</b><span>altos</span></div><div><b id="so-r">0</b><span>achados resolvidos de 19</span></div></div>
+<div class="sim-bar" aria-hidden="true"><i id="so-bar" style="width:100%"></i></div>
+<p style="margin-top:10px;font-size:13px">Simulação: considera o achado resolvido quando a correção recomendada é aplicada. Nada foi executado no servidor.</p>
+</div>
+</div></section>
+
+<section class="band" id="prioridades" data-only="exec"><div class="wrap">
+<div class="sec-h"><div><span class="kicker">O que fazer primeiro</span><h2>As cinco ações de maior risco</h2></div>
+<p>Três delas são simples: reiniciar o servidor, trocar a senha do acesso remoto por chave e remover um pacote instalado pela metade. Juntas, tratam ou destravam 6 dos 19 achados.</p></div>
+<div class="prio" id="prio"></div>
 </div></section>
 
 <section class="band" id="achados" data-only="tec"><div class="wrap">
@@ -611,7 +618,6 @@ button.id:hover{background:var(--deep);color:#fff}
 <div class="acc" id="list"></div>
 </div></section>
 
-<!-- AMBOS -->
 <section class="band" id="rastreabilidade" data-only="tec"><div class="wrap">
 <div class="sec-h"><div><span class="kicker">Rastreabilidade</span><h2>De onde vem cada achado</h2></div>
 <p>Cada achado aponta para as ferramentas que o mostraram, as evidências registradas (códigos CLI-…) e a regra de referência. Clique numa ferramenta para filtrar e numa linha para abrir o achado.</p></div>
@@ -635,6 +641,15 @@ button.id:hover{background:var(--deep);color:#fff}
 <tr><td class="mono">Lynis · OpenSCAP · aide --check</td><td>Acima da linha de base (61 e 66,02%); relatório do AIDE em /var/log/aide</td></tr></table></div></div>
 <h3 style="font-size:20px;margin:44px 0 12px">Decisões pedidas à Academia Bamp</h3>
 <div class="scroll"><table id="dec"></table></div>
+</div></section>
+
+<section class="band" id="transparencia"><div class="wrap">
+<div class="sec-h"><div><span class="kicker">Transparência</span><h2>O que está certo e o que não cobrimos</h2></div>
+<p>Declaramos o que não foi feito ou não pode ser garantido, e comparamos com o que a proposta comercial previa.</p></div>
+<div class="two" style="margin-top:0"><div><h3 style="font-size:18px;margin-bottom:6px">Pontos fortes</h3><ul class="plain ok" id="okl"></ul></div>
+<div><h3 style="font-size:18px;margin-bottom:6px">Limitações</h3><ul class="plain lim" id="liml"></ul></div></div>
+<div data-only="tec"><h3 style="font-size:20px;margin:48px 0 12px">Aderência à proposta comercial</h3>
+<div class="scroll"><table id="ader"></table></div></div>
 </div></section>
 
 <section class="band" id="apresentacao"><div class="wrap">
@@ -686,14 +701,6 @@ button.id:hover{background:var(--deep);color:#fff}
 <div><small>30/11</small><b>Revalidação</b><span>Kernel corrigido; SSH segue sob ataque</span></div></div>
 </div></section>
 
-<section class="band" id="transparencia"><div class="wrap">
-<div class="sec-h"><div><span class="kicker">Transparência</span><h2>O que está certo e o que não cobrimos</h2></div>
-<p>Declaramos o que não foi feito ou não pode ser garantido, e comparamos com o que a proposta comercial previa.</p></div>
-<div class="two" style="margin-top:0"><div><h3 style="font-size:18px;margin-bottom:6px">Pontos fortes</h3><ul class="plain ok" id="okl"></ul></div>
-<div><h3 style="font-size:18px;margin-bottom:6px">Limitações</h3><ul class="plain lim" id="liml"></ul></div></div>
-<div data-only="tec"><h3 style="font-size:20px;margin:48px 0 12px">Aderência à proposta comercial</h3>
-<div class="scroll"><table id="ader"></table></div></div>
-</div></section>
 </main>
 <footer><div class="wrap"><span>Cactus Cibersegurança · avaliação somente leitura do servidor da Academia Bamp</span><span>Equipe: Alexandre, Bernardo, Miguel e Pedro · 2026</span></div></footer>
 
@@ -733,8 +740,8 @@ const idb = id => `<button class="id" data-ach="${id}" aria-label="Abrir ${id}">
 function prs(a){const ex=MODE==="exec"; return `<div class="prs"><div><small>Problema</small>${ex?esc(a.sp):a.problema}</div><div class="r"><small>Risco</small>${ex?esc(a.sr):a.risco_txt}</div><div class="s"><small>Solução</small>${ex?esc(a.ss):a.solucao}</div></div>`}
 
 /* ---------- modo de leitura ---------- */
-const SUB = {exec:[["#inicio","Mapa de risco"],["#prioridades","Prioridades"],["#resumo-blocos","Os 4 blocos"],["#roteiro","Roteiro"],["#apresentacao","Apresentação"],["#documentos","Documentos"],["#equipe","Equipe"],["#transparencia","Transparência"]],
-             tec:[["#inicio","Mapa de risco"],["#metodo","Método"],["#investigacao","Investigação"],["#blocos","Os 4 blocos"],["#achados","Os 19 achados"],["#rastreabilidade","Rastreabilidade"],["#roteiro","Roteiro"],["#apresentacao","Apresentação"],["#documentos","Documentos"],["#equipe","Equipe"],["#transparencia","Transparência"]]};
+const SUB = {exec:[["#inicio","Início"],["#metodo","Método"],["#resumo-blocos","Os 4 blocos"],["#mapa-risco","Mapa de risco"],["#prioridades","Prioridades"],["#roteiro","Roteiro"],["#transparencia","Transparência"],["#apresentacao","Apresentação"],["#documentos","Documentos"],["#equipe","Equipe"]],
+             tec:[["#inicio","Início"],["#metodo","Método"],["#investigacao","Investigação"],["#blocos","Os 4 blocos"],["#mapa-risco","Mapa de risco"],["#achados","Os 19 achados"],["#rastreabilidade","Rastreabilidade"],["#roteiro","Roteiro"],["#transparencia","Transparência"],["#apresentacao","Apresentação"],["#documentos","Documentos"],["#equipe","Equipe"]]};
 function setMode(m, keep){MODE=m; document.body.className=m; store.set("cactus-mode",m);
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.mode===m));
   $("#subnav").innerHTML=SUB[m].map(([h,t])=>`<a href="${h}">${t}</a>`).join("");
@@ -1028,8 +1035,8 @@ function renderAll(){ renderPrio(); renderBsum(); renderDec(); renderTransp(); b
 
 /* ---------- menu rápido ---------- */
 const QK=[
- ["Comece por aqui",[["Veredito e mapa de risco","#inicio","",""],["Simular o plano de correção","#simulador","",""],["As cinco prioridades","#prioridades","exec",""],["Apresentar os slides","present:0","",""]]],
- ["Seções",[["Resultados por bloco (resumo)","#resumo-blocos","exec",""],["Método e ferramentas","#metodo","tec",""],["Investigação dia a dia","#investigacao","tec",""],["Os 4 blocos em detalhe","#blocos","tec",""],["Explorador dos 19 achados","#achados","tec",""],["Roteiro e decisões","#roteiro","",""],["Documentos","#documentos","",""],["Glossário","#glossario","",""],["Rastreabilidade dos achados","#rastreabilidade","tec",""],["Equipe e forma de trabalho","#equipe","",""],["Transparência e limitações","#transparencia","",""]]],
+ ["Comece por aqui",[["Veredito e números principais","#inicio","",""],["Mapa de risco","#mapa-risco","",""],["Simular o plano de correção","#simulador","",""],["As cinco prioridades","#prioridades","exec",""],["Apresentar os slides","present:0","",""]]],
+ ["Seções",[["Resultados por bloco (resumo)","#resumo-blocos","exec",""],["Método e ferramentas","#metodo","",""],["Investigação dia a dia","#investigacao","tec",""],["Os 4 blocos em detalhe","#blocos","tec",""],["Explorador dos 19 achados","#achados","tec",""],["Roteiro e decisões","#roteiro","",""],["Documentos","#documentos","",""],["Glossário","#glossario","",""],["Rastreabilidade dos achados","#rastreabilidade","tec",""],["Equipe e forma de trabalho","#equipe","",""],["Transparência e limitações","#transparencia","",""]]],
  ["Achados",D.ach.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(a=>[`${a.id} · ${a.simples}`,"ach:"+a.id,"",a.sev])],
  ["Slides",SLIDES.map((s,k)=>[`Slide ${k+1} · ${s.title}`,"present:"+k,"",BLK(s.id)])],
 ];
